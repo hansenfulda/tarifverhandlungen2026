@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drei interaktive Modelle für den Politik-und-Wirtschaft-Unterricht zur Tarifrunde 2026.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Tarifverhandlungen 2026 – Ökonomische Zusammenhänge verstehen</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142a42;
+      --muted: #435b72;
+      --blue: #185b9a;
+      --blue-dark: #143957;
+      --paper: #fff;
+      --ground: #f3f7fb;
+      --line: #cddbe7;
+      --positive: #176345;
+      --negative: #a12e38;
+      --payment: #b66b20;
+      --radius: 16px;
+      font: 100%/1.55 system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--ink); }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.15; }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.1rem; }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #006bb6; outline-offset: 3px; }
+    button, input, select { font: inherit; }
+    button, select, .exact { min-height: 44px; }
+    button, select, summary { cursor: pointer; }
+    button, select, .exact {
+      background: var(--paper);
+      border: 1px solid #9db4ca;
+      border-radius: 8px;
+      color: var(--ink);
+    }
+    button { padding: .45rem .8rem; font-weight: 650; }
+    button:hover { background: #e7f1fa; border-color: var(--blue); }
+    select { width: 100%; padding: .45rem .7rem; }
+    input[type="range"] { width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+    .wrap { width: min(100% - 2rem, 74rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -6rem; padding: .7rem 1rem; background: var(--paper); z-index: 1; }
+    .skip:focus { top: .7rem; }
+    .hero {
+      color: #fff;
+      background: radial-gradient(ellipse at 94% 0%, #285a80, transparent 62%), #102c47;
+      border-bottom: 5px solid #8eb6d9;
+      padding: clamp(2rem, 5vw, 3.4rem) 0 clamp(1.75rem, 4vw, 2.6rem);
+    }
+    .eyebrow { font-size: .82rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .hero .eyebrow { color: #b9d9f4; }
+    .hero h1 { margin: .65rem 0 .85rem; font-size: clamp(2rem, 4.5vw, 3.4rem); letter-spacing: -.04em; }
+    .hero h1 span { display: block; }
+    .hero p:last-child { color: #e4effa; font-size: clamp(1rem, 2.4vw, 1.22rem); }
+    .navigation { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .navigation ul { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; list-style: none; margin-block: 0; padding-block: .45rem; padding-inline: 0; }
+    .navigation a { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; font-weight: 680; text-decoration: none; }
+    .navigation a:hover { text-decoration: underline; }
+    .module-id { display: inline-block; padding: .25rem .55rem; background: #e3eff9; border-radius: 6px; color: #174e7e; font-size: .86rem; font-weight: 800; white-space: nowrap; }
+    main { padding-block: 1.7rem 3rem; }
+    .context, .module { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .context { padding: clamp(1rem, 3vw, 1.6rem); margin-bottom: 1.75rem; }
+    .context h2 { margin-bottom: .35rem; font-size: 1.35rem; }
+    .context-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .9rem; }
+    .position { padding: .75rem .9rem; border-inline-start: 3px solid #5b86b1; background: #eef5fc; border-radius: 0 8px 8px 0; }
+    .position dt { font-weight: 750; }
+    .context-note { margin-top: .65rem; }
+    .module { margin-top: 1.35rem; scroll-margin-top: 1rem; }
+    .module-header { padding: clamp(1rem, 3vw, 1.6rem); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: start; gap: .8rem; flex-wrap: wrap; }
+    .module-header h2 { margin: .4rem 0; }
+    .module-header p { color: var(--muted); max-width: 68ch; }
+    .reset { color: var(--blue-dark); }
+    .model-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.63fr); gap: clamp(.85rem, 2.5vw, 1.5rem); padding: clamp(.85rem, 3vw, 1.6rem); }
+    .controls { background: #edf4fa; padding: 1rem; border-radius: 11px; }
+    .controls h3 { margin-bottom: .6rem; }
+    .field { margin-top: 1rem; }
+    .field > label, .field-title { display: block; font-weight: 700; }
+    .input-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; align-items: center; margin-top: .25rem; }
+    .exact { width: 5.2rem; padding: .35rem .5rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .exact[aria-invalid="true"] { border-color: var(--negative); }
+    .field-error:not(:empty) { color: var(--negative); font-size: .875rem; margin-top: .2rem; }
+    .input-unit { display: inline-flex; align-items: center; gap: .3rem; }
+    .limits { display: flex; justify-content: space-between; color: var(--muted); font-size: .82rem; margin-top: -.12rem; }
+    .inflation-reference { margin-top: .4rem; }
+    .select-field select { margin-top: .35rem; }
+    .tag { display: block; font-size: .79rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .model-note { color: var(--muted); margin: 0 0 .4rem; }
+    .official { padding: .75rem .85rem; margin-top: 1.05rem; background: #edf7f4; border-inline-start: 3px solid #428174; border-radius: 0 7px 7px 0; color: #1b5148; }
+    .official a { display: inline-block; }
+    .results { min-width: 0; }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-bottom: 1rem; }
+    .metric:only-child { grid-column: 1 / -1; }
+    .metric { padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 9px; background: #f6f9fc; }
+    .metric dt { color: var(--muted); font-weight: 650; }
+    .metric dd { font-weight: 790; font-size: clamp(1.25rem, 3.4vw, 1.8rem); font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .positive { color: var(--positive); }
+    .negative { color: var(--negative); }
+    .chart { border: 1px solid var(--line); border-radius: 11px; padding: clamp(.7rem, 2vw, 1rem); }
+    .chart figcaption { font-weight: 750; margin-bottom: .75rem; }
+    .bar-row + .bar-row { margin-top: .7rem; }
+    .bar-label { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .6rem; margin-bottom: .24rem; }
+    .bar-label b { font-variant-numeric: tabular-nums; }
+    .track { height: 1rem; border-radius: 3px; background: #edf3f8; position: relative; }
+    .bar { position: absolute; inset-block: 0; left: 0; width: 0; border-radius: 2px; background: var(--blue); }
+    .base-bar { background: #6a849e; }
+    .real-bar { background: #31817d; }
+    .endpoints { display: flex; justify-content: space-between; gap: .3rem; color: var(--muted); font-size: .82rem; margin-top: .35rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .6rem; font-size: .875rem; }
+    .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+    .legend i { width: .8rem; height: .8rem; border-radius: 2px; background: var(--blue); }
+    .legend .pay-key { background: var(--payment); }
+    .monthly-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem; }
+    .y-axis { text-align: right; position: relative; min-width: 2.2rem; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .y-axis.plot { border-bottom-color: transparent; }
+    .y-axis span { position: absolute; right: 0; transform: translateY(50%); white-space: nowrap; }
+    .plot { position: relative; height: 12rem; margin-block: .6rem .5rem; border-bottom: 1px solid #8ca2b7; }
+    .gridline { position: absolute; inset-inline: 0; border-top: 1px solid var(--line); }
+    .monthly-bars, .x-axis { display: grid; grid-template-columns: repeat(var(--months), minmax(0, 1fr)); }
+    .monthly-bars { position: absolute; inset: 0; }
+    .month-bar { display: flex; flex-direction: column-reverse; align-items: stretch; margin-inline: 11%; }
+    .month-raise { background: var(--blue); }
+    .month-payment { background: var(--payment); }
+    .x-axis { color: var(--muted); font-size: .8rem; text-align: center; }
+    .x-axis span:first-child { text-align: left; }
+    .x-axis span:last-child { text-align: right; }
+    .axis-caption { color: var(--muted); font-size: .82rem; margin-bottom: .2rem; }
+    .month-data { margin-top: .75rem; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .35rem .45rem; border-bottom: 1px solid var(--line); }
+    thead th { text-align: right; }
+    thead th:first-child, tbody th { text-align: left; }
+    td { text-align: right; white-space: nowrap; }
+    .financials { margin-bottom: .9rem; }
+    .financials div { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: .6rem; padding: .32rem .15rem; border-bottom: 1px solid var(--line); }
+    .financials dd { font-weight: 720; font-variant-numeric: tabular-nums; }
+    .financials .financial-total { margin-top: .15rem; background: #edf4fa; padding-inline: .55rem; border-radius: 5px; font-weight: 760; }
+    .profit-track::after { content: ""; position: absolute; inset-block: -.18rem; left: 50%; width: 2px; background: #30475d; }
+    .loss-bar { background: var(--negative); }
+    .gain-bar { background: var(--positive); }
+    .profit-axis { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .profit-axis span:last-child { text-align: right; }
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; padding: 0 clamp(.85rem, 3vw, 1.6rem) clamp(.85rem, 3vw, 1.6rem); }
+    details { border: 1px solid var(--line); border-radius: 8px; padding: .2rem .75rem; }
+    summary { min-height: 44px; padding-block: .63rem; font-weight: 700; color: var(--blue-dark); }
+    details p, details dl { margin-bottom: .55rem; }
+    details dt { font-weight: 700; margin-top: .35rem; }
+    .quiet { color: var(--muted); font-size: .9rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    noscript p { padding: .75rem; border: 1px solid var(--negative); background: #fff1f3; margin-bottom: 1rem; }
+
+    @media (max-width: 51rem) {
+      .model-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 36rem) {
+      .context-grid, .notes, .metrics { grid-template-columns: minmax(0, 1fr); }
+      .navigation ul { gap: .1rem .85rem; }
+      .navigation a { gap: .3rem; font-size: .88rem; }
+      .plot { height: 10rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#modelle">Zu den Modellen</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Politik und Wirtschaft · Jahrgangsstufe&nbsp;10</p>
+      <h1>Tarifverhandlungen 2026 <span>– Ökonomische Zusammenhänge verstehen</span></h1>
+      <p>Wie wirken sich unterschiedliche Tarifabschlüsse auf Beschäftigte und Unternehmen aus?</p>
+    </div>
+  </header>
+  <nav class="navigation" aria-label="Modelle">
+    <ul class="wrap">
+      <li><a href="#m3a"><span class="module-id">M3a</span> Kaufkraft</a></li>
+      <li><a href="#m3b"><span class="module-id">M3b</span> Zahlungsvarianten</a></li>
+      <li><a href="#m4"><span class="module-id">M4</span> Unternehmensgewinn</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap" id="modelle">
+    <noscript><p>Für die interaktiven Modelle muss JavaScript im Browser aktiviert sein.</p></noscript>
+    <section class="context" aria-labelledby="context-heading">
+      <h2 id="context-heading">Vor der vierten Verhandlungsrunde</h2>
+      <p>Metall- und Elektroindustrie · Mannheim · Stand unmittelbar vor dem 25. November 2026</p>
+      <dl class="context-grid">
+        <div class="position"><dt>Forderung der IG Metall</dt><dd>5 % mehr Entgelt.</dd></div>
+        <div class="position"><dt>Angebot der Metallarbeitgeber</dt><dd>1,3 % mehr Entgelt ab Juli 2028 und eine Einmalzahlung von 700 € im Juli 2027 in Baden-Württemberg.</dd></div>
+      </dl>
+      <p class="context-note quiet">Die Bedingungen der Einmalzahlung bleiben in den Modellen unberücksichtigt.</p>
+    </section>
+
+    <section class="module" id="m3a" aria-labelledby="m3a-heading">
+      <header class="module-header">
+        <div>
+          <span class="module-id">M3a</span>
+          <h2 id="m3a-heading">Entgelt, Inflation und Kaufkraft</h2>
+          <p>Wie verändern unterschiedliche Entgeltsteigerungen die Kaufkraft?</p>
+        </div>
+        <button type="button" class="reset" data-reset="m3a" aria-label="M3a zurücksetzen">Zurücksetzen</button>
+      </header>
+      <div class="model-grid">
+        <div class="controls">
+          <h3>Einstellungen</h3>
+          <p class="model-note"><span class="tag">Modellannahme</span>3.000 € Bruttoentgelt pro Monat</p>
+          <div id="m3a-controls"></div>
+          <button type="button" class="inflation-reference" id="inflation-reference">2,8 % Inflation Oktober 2026</button>
+          <aside class="official">
+            <span class="tag">Amtliche Daten</span>
+            <p>Die Verbraucherpreise in Deutschland stiegen von Oktober 2025 bis Oktober 2026 um 2,8 %.</p>
+            <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_392_611.html" target="_blank" rel="noopener noreferrer">Destatis, Pressemitteilung Nr. 392</a>
+            <p class="quiet">11. November 2026, korrigiert am 17. November 2026</p>
+          </aside>
+        </div>
+        <div class="results">
+          <dl class="metrics">
+            <div class="metric"><dt id="purchasing-status">Kaufkraft</dt><dd id="purchasing-change"></dd></div>
+          </dl>
+          <figure class="chart">
+            <figcaption>Monatliches Entgelt im Vergleich</figcaption>
+            <div class="bar-row">
+              <div class="bar-label"><span>Bisheriges Entgelt</span><b id="base-wage"></b></div>
+              <div class="track" aria-hidden="true"><div class="bar base-bar" id="base-wage-bar"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Neuer Nominallohn</span><b id="nominal-wage"></b></div>
+              <div class="track" aria-hidden="true"><div class="bar" id="nominal-wage-bar"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Neuer Reallohn</span><b id="real-wage"></b></div>
+              <div class="track" aria-hidden="true"><div class="bar real-bar" id="real-wage-bar"></div></div>
+            </div>
+            <div class="endpoints" aria-hidden="true"><span>0 €</span><span>3.300 €</span></div>
+          </figure>
+        </div>
+      </div>
+      <div class="notes">
+        <details>
+          <summary>Begriffe</summary>
+          <dl>
+            <dt>Nominallohn</dt><dd>Geldbetrag, den Beschäftigte als Entgelt erhalten.</dd>
+            <dt>Reallohn</dt><dd>Um die Preisentwicklung bereinigtes Entgelt. Es zeigt, wie viel sich Beschäftigte von ihrem Entgelt kaufen können.</dd>
+            <dt>Inflation</dt><dd>Anstieg des allgemeinen Preisniveaus.</dd>
+          </dl>
+        </details>
+        <details>
+          <summary>Modellgrenzen</summary>
+          <p>Die Rechnung verwendet das Bruttoentgelt. Steuern, Sozialabgaben und individuelle Konsumgewohnheiten bleiben unberücksichtigt.</p>
+          <p>Der historische Inflationswert dient als Referenz. Für die Rechnung beziehen sich Entgeltsteigerung und Inflation auf denselben Zeitraum. Daraus lässt sich die Preisentwicklung bis 2028 nicht ableiten.</p>
+        </details>
+      </div>
+      <p id="m3a-live" class="sr-only" role="status"></p>
+    </section>
+
+    <section class="module" id="m3b" aria-labelledby="m3b-heading">
+      <header class="module-header">
+        <div>
+          <span class="module-id">M3b</span>
+          <h2 id="m3b-heading">Einmalzahlung, Entgelterhöhung und Zeitpunkt</h2>
+          <p>Welche Rolle spielen die Höhe, der Zeitpunkt und die Form einer Zahlung?</p>
+        </div>
+        <button type="button" class="reset" data-reset="m3b" aria-label="M3b zurücksetzen">Zurücksetzen</button>
+      </header>
+      <div class="model-grid">
+        <div class="controls">
+          <h3>Einstellungen</h3>
+          <p class="model-note"><span class="tag">Modellannahme</span>3.000 € Bruttoentgelt pro Monat</p>
+          <div id="m3b-controls"></div>
+          <div class="field select-field">
+            <label for="horizon">Betrachtungszeitraum</label>
+            <select id="horizon" autocomplete="off">
+              <option value="12">12 Monate</option>
+              <option value="24" selected>24 Monate</option>
+              <option value="36">36 Monate</option>
+            </select>
+          </div>
+        </div>
+        <div class="results">
+          <dl class="metrics">
+            <div class="metric"><dt>Zusätzliches Gesamtentgelt</dt><dd id="total-extra"></dd></div>
+            <div class="metric"><dt>Dauerhaftes Monatsentgelt am Ende</dt><dd id="ending-wage"></dd></div>
+          </dl>
+          <figure class="chart">
+            <figcaption>Zusätzliches Entgelt je Monat</figcaption>
+            <div aria-hidden="true">
+              <p class="axis-caption">Zusätzliches Bruttoentgelt in €</p>
+              <div class="monthly-chart">
+                <div class="plot y-axis" id="month-scale"></div>
+                <div class="plot">
+                  <div id="month-grid"></div>
+                  <div class="monthly-bars" id="month-bars"></div>
+                </div>
+                <span></span><div class="x-axis" id="month-axis"></div>
+              </div>
+              <p class="axis-caption">Monat im Betrachtungszeitraum</p>
+            </div>
+            <p class="legend"><span><i aria-hidden="true"></i> Dauerhafte Entgelterhöhung</span><span><i class="pay-key" aria-hidden="true"></i> Einmalzahlung</span></p>
+            <details class="month-data">
+              <summary>Monatswerte als Tabelle</summary>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Monatswerte">
+                <table>
+                  <caption class="sr-only">Zusätzliches Bruttoentgelt nach Monaten</caption>
+                  <thead><tr><th scope="col">Monat</th><th scope="col">Erhöhung</th><th scope="col">Einmalzahlung</th><th scope="col">Gesamt</th></tr></thead>
+                  <tbody id="month-values"></tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+        </div>
+      </div>
+      <div class="notes">
+        <details>
+          <summary>Modellgrenzen</summary>
+          <p>Die Rechnung lässt Steuern, Sozialabgaben, weitere Tarifabschlüsse, Zinsen und Inflation unberücksichtigt.</p>
+          <p>Der eingestellte Zeitraum bestimmt, welche Zahlungen in die Rechnung eingehen. Die Laufzeit eines realen Tarifvertrags kann davon abweichen. Die Zahlungsvarianten bilden einzelne Bestandteile eines Tarifangebots ab.</p>
+        </details>
+      </div>
+      <p id="m3b-live" class="sr-only" role="status"></p>
+    </section>
+
+    <section class="module" id="m4" aria-labelledby="m4-heading">
+      <header class="module-header">
+        <div>
+          <span class="module-id">M4</span>
+          <h2 id="m4-heading">Entgeltsteigerung und Unternehmensgewinn</h2>
+          <p>Wie wirken sich Entgeltsteigerungen auf Unternehmen mit unterschiedlicher Ausgangslage aus?</p>
+        </div>
+        <button type="button" class="reset" data-reset="m4" aria-label="M4 zurücksetzen">Zurücksetzen</button>
+      </header>
+      <div class="model-grid">
+        <div class="controls">
+          <h3>Einstellungen</h3>
+          <p class="model-note"><span class="tag">Modellannahmen</span>Die drei Unternehmen und ihre Daten sind fiktiv.</p>
+          <div class="field select-field">
+            <label for="company">Modellunternehmen</label>
+            <select id="company" autocomplete="off">
+              <option value="A">Unternehmen A</option>
+              <option value="B" selected>Unternehmen B</option>
+              <option value="C">Unternehmen C</option>
+            </select>
+          </div>
+          <div id="m4-controls"></div>
+        </div>
+        <div class="results">
+          <dl class="financials">
+            <div><dt>Jahresumsatz</dt><dd id="revenue"></dd></div>
+            <div><dt>Bisherige Personalkosten</dt><dd id="personnel"></dd></div>
+            <div><dt>Sonstige Kosten</dt><dd id="other-costs"></dd></div>
+            <div><dt>Zusätzliche Personalkosten</dt><dd id="extra-personnel"></dd></div>
+            <div><dt>Neue Personalkosten</dt><dd id="new-personnel"></dd></div>
+            <div><dt>Bisheriger Gewinn</dt><dd id="old-profit"></dd></div>
+            <div class="financial-total"><dt id="profit-status">Neues Ergebnis</dt><dd id="new-profit"></dd></div>
+          </dl>
+          <figure class="chart">
+            <figcaption>Jahresergebnis im Vergleich</figcaption>
+            <div class="bar-row">
+              <div class="bar-label"><span>Bisher</span><b id="old-profit-chart"></b></div>
+              <div class="track profit-track" aria-hidden="true"><div class="bar base-bar" id="old-profit-bar"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Nach Entgelterhöhung</span><b id="new-profit-chart"></b></div>
+              <div class="track profit-track" aria-hidden="true"><div class="bar" id="new-profit-bar"></div></div>
+            </div>
+            <div class="endpoints profit-axis" aria-hidden="true"><span>−800.000 €</span><span>0 €</span><span>+800.000 €</span></div>
+          </figure>
+        </div>
+      </div>
+      <div class="notes">
+        <details>
+          <summary>Begriffe</summary>
+          <dl>
+            <dt>Umsatz</dt><dd>Erlöse eines Unternehmens aus dem Verkauf von Waren oder Dienstleistungen.</dd>
+            <dt>Personalkosten</dt><dd>Kosten eines Unternehmens für seine Beschäftigten.</dd>
+            <dt>Gewinn</dt><dd>Betrag, der übrig bleibt, wenn von den Erlösen alle Kosten abgezogen werden.</dd>
+          </dl>
+        </details>
+        <details>
+          <summary>Modellgrenzen</summary>
+          <p>Umsatz, Beschäftigtenzahl und sonstige Kosten bleiben konstant. Sämtliche Personalkosten steigen im selben Verhältnis wie das Entgelt.</p>
+          <p>Nachfrage, Produktivität, Investitionen und Beschäftigung können sich in der Realität ändern. Welche Entgelterhöhung ein reales Unternehmen verkraftet, lässt sich aus dieser Rechnung allein nicht ableiten.</p>
+        </details>
+      </div>
+      <p id="m4-live" class="sr-only" role="status"></p>
+    </section>
+  </main>
+
+  <template id="range-field">
+    <div class="field">
+      <label class="field-title"></label>
+      <div class="input-pair">
+        <input type="range" autocomplete="off">
+        <span class="input-unit"><input class="exact" type="text" inputmode="decimal" autocomplete="off"><span class="unit" aria-hidden="true"></span></span>
+      </div>
+      <div class="limits" aria-hidden="true"><span></span><span></span></div>
+      <p class="field-error" aria-live="polite"></p>
+    </div>
+  </template>
+
+  <script>
+    'use strict';
+
+    const wage = 3000;
+    const revenue = 10000000;
+    const personnel = 4000000;
+    const otherCosts = { A: 5900000, B: 5700000, C: 5200000 };
+    const get = id => document.getElementById(id);
+    const setText = (id, value) => { get(id).textContent = value; };
+    const number = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+    const euros = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+    const wholeEuros = new Intl.NumberFormat('de-DE', {
+      style: 'currency', currency: 'EUR', maximumFractionDigits: 0
+    });
+    const percent = new Intl.NumberFormat('de-DE', {
+      style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero'
+    });
+    const money = value => (Number.isInteger(value) ? wholeEuros : euros).format(value);
+    const october2026Inflation = 2.8;
+
+    function installRange(parent, options, onChange) {
+      const { id, label, min, max, step, initial, unit = '' } = options;
+      const fragment = get('range-field').content.cloneNode(true);
+      const slider = fragment.querySelector('input[type="range"]');
+      const exact = fragment.querySelector('.exact');
+      const error = fragment.querySelector('.field-error');
+      const limits = fragment.querySelectorAll('.limits span');
+      const unitLabel = unit ? ' ' + unit : '';
+      fragment.querySelector('label').htmlFor = id;
+      fragment.querySelector('label').textContent = label;
+      slider.id = id;
+      slider.min = min;
+      slider.max = max;
+      slider.step = step;
+      exact.id = id + '-exact';
+      exact.inputMode = step < 1 ? 'decimal' : 'numeric';
+      exact.setAttribute('aria-label', label + ' – genauer Wert' + (unit === '%' ? ' in Prozent' : unit === '€' ? ' in Euro' : ''));
+      error.id = id + '-error';
+      exact.setAttribute('aria-describedby', error.id);
+      fragment.querySelector('.unit').textContent = unit;
+      limits[0].textContent = number.format(min) + unitLabel;
+      limits[1].textContent = number.format(max) + unitLabel;
+
+      function syncExact() {
+        const value = Number(slider.value);
+        exact.value = number.format(value);
+        slider.setAttribute('aria-valuetext', number.format(value) + unitLabel);
+        exact.removeAttribute('aria-invalid');
+        error.textContent = '';
+      }
+
+      slider.value = initial;
+      syncExact();
+      slider.addEventListener('input', () => {
+        syncExact();
+        onChange();
+      });
+
+      exact.addEventListener('change', () => {
+        const raw = exact.value.trim().replace(/[\s\u00a0\u202f]/g, '');
+        const germanGrouping = /^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/;
+        const normalized = (germanGrouping.test(raw) ? raw.replace(/\./g, '') : raw).replace(',', '.');
+        const value = /^\d+(?:\.\d+)?$/.test(normalized) ? Number(normalized) : NaN;
+        const stepsFromMin = (value - min) / step;
+        if (!(value >= min && value <= max) || Math.abs(stepsFromMin - Math.round(stepsFromMin)) > 1e-8) {
+          exact.setAttribute('aria-invalid', 'true');
+          error.textContent = 'Wert von ' + number.format(min) + ' bis ' + number.format(max) + unitLabel +
+            ' in Schritten von ' + number.format(step) + ' eingeben.';
+          return;
+        }
+        slider.value = value;
+        syncExact();
+        onChange();
+      });
+      exact.addEventListener('keydown', event => {
+        if (event.key === 'Enter') exact.dispatchEvent(new Event('change'));
+      });
+
+      parent.append(fragment);
+      return () => {
+        slider.value = initial;
+        syncExact();
+      };
+    }
+
+    function rangeValue(id) {
+      return Number(get(id).value);
+    }
+
+    function setBar(id, width, left = 0) {
+      const bar = get(id);
+      bar.style.width = width + '%';
+      bar.style.left = left + '%';
+    }
+
+    function setOutcome(element, value) {
+      element.classList.toggle('positive', value > 0);
+      element.classList.toggle('negative', value < 0);
+    }
+
+    const announcements = new Map();
+    function announce(model, message) {
+      clearTimeout(announcements.get(model));
+      announcements.set(model, setTimeout(() => setText(model + '-live', message), 220));
+    }
+
+    function renderPurchasing(speak = true) {
+      const raise = rangeValue('purchasing-raise');
+      const inflation = rangeValue('inflation');
+      const nominal = wage * (1 + raise / 100);
+      const real = nominal / (1 + inflation / 100);
+      const change = raise === inflation ? 0 : real / wage - 1;
+      const status = change > 0 ? 'Kaufkraftgewinn' : change < 0 ? 'Kaufkraftverlust' : 'Kaufkrafterhalt';
+      const changeText = percent.format(change);
+      setText('purchasing-status', status);
+      setText('purchasing-change', changeText);
+      setOutcome(get('purchasing-change'), change);
+      for (const [id, value] of [['base-wage', wage], ['nominal-wage', nominal], ['real-wage', real]]) {
+        setText(id, euros.format(value));
+        setBar(id + '-bar', value / 3300 * 100);
+      }
+      if (speak) announce('m3a', status + ' ' + changeText + '. Neuer Reallohn ' + euros.format(real) + '.');
+    }
+
+    function renderMonths(months) {
+      const peak = Math.max(...months.map(({ increase, payment }) => increase + payment));
+      const tickSize = Math.max(50, Math.ceil(peak / 200) * 50);
+      const ceiling = tickSize * 4;
+      const bars = get('month-bars');
+      const axis = get('month-axis');
+      const table = get('month-values');
+      get('month-scale').innerHTML = Array.from({ length: 5 }, (_, i) =>
+        '<span style="bottom:' + i * 25 + '%">' + number.format(i * tickSize) + '</span>'
+      ).join('');
+      get('month-grid').innerHTML = [25, 50, 75, 100].map(level =>
+        '<div class="gridline" style="bottom:' + level + '%"></div>'
+      ).join('');
+      for (const element of [bars, axis]) element.style.setProperty('--months', months.length);
+      bars.innerHTML = months.map(({ increase, payment }) =>
+        '<div class="month-bar"><div class="month-raise" style="height:' + increase / ceiling * 100 +
+        '%"></div><div class="month-payment" style="height:' + payment / ceiling * 100 + '%"></div></div>'
+      ).join('');
+      const labelInterval = months.length === 12 ? 3 : 6;
+      axis.innerHTML = months.map((_, index) => {
+        const month = index + 1;
+        const label = month === 1 || month % labelInterval === 0 ? month : '';
+        return '<span>' + label + '</span>';
+      }).join('');
+      table.innerHTML = months.map(({ increase, payment }, index) =>
+        '<tr><th scope="row">' + (index + 1) + '</th><td>' + money(increase) + '</td><td>' +
+        money(payment) + '</td><td>' + money(increase + payment) + '</td></tr>'
+      ).join('');
+    }
+
+    function renderPayments(speak = true) {
+      const horizon = rangeValue('horizon');
+      const start = rangeValue('raise-month');
+      const increase = wage * rangeValue('payment-raise') / 100;
+      const paymentMonth = rangeValue('payment-month');
+      const paymentAmount = rangeValue('one-off-payment');
+      const total = increase * Math.max(0, horizon - start + 1) + (paymentMonth <= horizon ? paymentAmount : 0);
+      const endingWage = wage + (start <= horizon ? increase : 0);
+      setText('total-extra', money(total));
+      setText('ending-wage', money(endingWage));
+      renderMonths(Array.from({ length: horizon }, (_, index) => ({
+        increase: index + 1 >= start ? increase : 0,
+        payment: index + 1 === paymentMonth ? paymentAmount : 0
+      })));
+      if (speak) announce('m3b', 'Zusätzliches Gesamtentgelt ' + money(total) + '. Dauerhaftes Monatsentgelt am Ende ' + money(endingWage) + '.');
+    }
+
+    function renderCompany(speak = true) {
+      const costs = otherCosts[get('company').value];
+      const extra = personnel * rangeValue('company-raise') / 100;
+      const oldProfit = revenue - personnel - costs;
+      const newProfit = revenue - (personnel + extra) - costs;
+      const status = newProfit > 0 ? 'Gewinn' : newProfit < 0 ? 'Verlust' : 'Kostendeckung';
+      const values = {
+        revenue, personnel, 'other-costs': costs, 'extra-personnel': extra,
+        'new-personnel': personnel + extra, 'old-profit': oldProfit, 'new-profit': newProfit
+      };
+      for (const [id, value] of Object.entries(values)) setText(id, money(value));
+      setText('profit-status', 'Neues Ergebnis · ' + status);
+      setOutcome(get('new-profit'), newProfit);
+      setText('old-profit-chart', money(oldProfit));
+      setText('new-profit-chart', money(newProfit));
+      setBar('old-profit-bar', oldProfit / 1600000 * 100, 50);
+      const newWidth = Math.abs(newProfit) / 1600000 * 100;
+      setBar('new-profit-bar', newWidth, newProfit < 0 ? 50 - newWidth : 50);
+      get('new-profit-bar').classList.toggle('loss-bar', newProfit < 0);
+      get('new-profit-bar').classList.toggle('gain-bar', newProfit > 0);
+      if (speak) announce('m4', 'Neues Ergebnis für Unternehmen ' + get('company').value + '. ' + status + ', ' + money(newProfit) + '.');
+    }
+
+    const rate = { min: 0, max: 8, step: 0.1, initial: 0, unit: '%' };
+    const month = { min: 1, max: 36, step: 1, initial: 1 };
+    const models = {
+      m3a: {
+        render: renderPurchasing,
+        fields: [
+          { ...rate, id: 'purchasing-raise', label: 'Entgelterhöhung' },
+          { ...rate, id: 'inflation', label: 'Inflationsrate', initial: october2026Inflation }
+        ]
+      },
+      m3b: {
+        render: renderPayments,
+        select: ['horizon', '24'],
+        fields: [
+          { ...rate, id: 'payment-raise', label: 'Dauerhafte Entgelterhöhung' },
+          { ...month, id: 'raise-month', label: 'Beginn der Entgelterhöhung (Monat)' },
+          { id: 'one-off-payment', label: 'Einmalzahlung', min: 0, max: 1500, step: 50, initial: 0, unit: '€' },
+          { ...month, id: 'payment-month', label: 'Zeitpunkt der Einmalzahlung (Monat)' }
+        ]
+      },
+      m4: {
+        render: renderCompany,
+        select: ['company', 'B'],
+        fields: [{ ...rate, max: 10, id: 'company-raise', label: 'Entgelterhöhung' }]
+      }
+    };
+
+    for (const [id, { render, select, fields }] of Object.entries(models)) {
+      const parent = get(id + '-controls');
+      const resetFields = fields.map(field => installRange(parent, field, render));
+      if (select) get(select[0]).addEventListener('change', () => render());
+      document.querySelector('[data-reset="' + id + '"]').addEventListener('click', () => {
+        for (const reset of resetFields) reset();
+        if (select) get(select[0]).value = select[1];
+        render();
+      });
+      if (select) get(select[0]).value = select[1];
+      render(false);
+    }
+
+    get('inflation-reference').addEventListener('click', () => {
+      const slider = get('inflation');
+      slider.value = october2026Inflation;
+      slider.dispatchEvent(new Event('input'));
+    });
+  </script>
+</body>
+</html>
