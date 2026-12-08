@@ -70,7 +70,11 @@
     .context h2 { margin-bottom: .35rem; font-size: 1.35rem; }
     .context-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .9rem; }
     .position { padding: .75rem .9rem; border-inline-start: 3px solid #5b86b1; background: #eef5fc; border-radius: 0 8px 8px 0; }
-    .position dt { font-weight: 750; }
+    .position h3 { padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+    .position dl { display: grid; gap: .55rem; margin-top: .55rem; }
+    .position dt { color: var(--muted); font-size: .9rem; }
+    .position strong { font-weight: 750; }
+    .position .position-increase { font-size: 1.4rem; }
     .context-note { margin-top: .65rem; }
     .module { margin-top: 1.35rem; scroll-margin-top: 1rem; }
     .module-header { padding: clamp(1rem, 3vw, 1.6rem); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: start; gap: .8rem; flex-wrap: wrap; }
@@ -188,12 +192,28 @@
     <noscript><p>Für die interaktiven Modelle muss JavaScript im Browser aktiviert sein.</p></noscript>
     <section class="context" aria-labelledby="context-heading">
       <h2 id="context-heading">Vor der vierten Verhandlungsrunde</h2>
-      <p>Metall- und Elektroindustrie · Mannheim · Stand unmittelbar vor dem 25. November 2026</p>
-      <dl class="context-grid">
-        <div class="position"><dt>Forderung der IG Metall</dt><dd>5 % mehr Entgelt.</dd></div>
-        <div class="position"><dt>Angebot der Metallarbeitgeber</dt><dd>1,3 % mehr Entgelt ab Juli 2028 und eine Einmalzahlung von 700 € im Juli 2027 in Baden-Württemberg.</dd></div>
-      </dl>
-      <p class="context-note quiet">Die Bedingungen der Einmalzahlung bleiben in den Modellen unberücksichtigt.</p>
+      <p>Metall- und Elektroindustrie · Mannheim · November 2026</p>
+      <div class="context-grid">
+        <div class="position">
+          <h3>Forderungen der IG Metall</h3>
+          <dl>
+            <div><dt>Entgeltsteigerung</dt><dd><strong class="position-increase">5 %</strong></dd></div>
+            <div><dt>Beginn der Entgeltsteigerung*</dt><dd><strong>Januar 2027</strong></dd></div>
+            <div><dt>Einmalzahlung</dt><dd>Nicht gefordert</dd></div>
+            <div><dt>Tarifvertragslaufzeit</dt><dd><strong>12 Monate</strong></dd></div>
+          </dl>
+        </div>
+        <div class="position">
+          <h3>Angebot der Metallarbeitgeber</h3>
+          <dl>
+            <div><dt>Entgeltsteigerung</dt><dd><strong class="position-increase">1,3 %</strong></dd></div>
+            <div><dt>Beginn der Entgeltsteigerung</dt><dd><strong>Juli 2028</strong></dd></div>
+            <div><dt>Einmalzahlung</dt><dd><strong>700 € im Juli 2027</strong></dd></div>
+            <div><dt>Tarifvertragslaufzeit*</dt><dd><strong>24 Monate</strong></dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="context-note quiet">* Vereinfachte Modellannahme: Beginn beider Tarifverträge im Januar 2027. Die Bedingungen der Einmalzahlung bleiben unberücksichtigt.</p>
     </section>
 
     <section class="module" id="m3a" aria-labelledby="m3a-heading">
