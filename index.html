@@ -182,9 +182,9 @@
   </header>
   <nav class="navigation" aria-label="Modelle">
     <ul class="wrap">
-      <li><a href="#m3a"><span class="module-id">M3a</span> Kaufkraft</a></li>
-      <li><a href="#m3b"><span class="module-id">M3b</span> Zahlungsvarianten</a></li>
-      <li><a href="#m4"><span class="module-id">M4</span> Unternehmensgewinn</a></li>
+      <li><a href="#m3"><span class="module-id">M3</span> Kaufkraft</a></li>
+      <li><a href="#m4"><span class="module-id">M4</span> Zahlungsvarianten</a></li>
+      <li><a href="#m5"><span class="module-id">M5</span> Unternehmensgewinn</a></li>
     </ul>
   </nav>
 
@@ -216,20 +216,20 @@
       <p class="context-note quiet">* Vereinfachte Modellannahme: Beginn beider Tarifverträge im Januar 2027. Die Bedingungen der Einmalzahlung bleiben unberücksichtigt.</p>
     </section>
 
-    <section class="module" id="m3a" aria-labelledby="m3a-heading">
+    <section class="module" id="m3" aria-labelledby="m3-heading">
       <header class="module-header">
         <div>
-          <span class="module-id">M3a</span>
-          <h2 id="m3a-heading">Entgelt, Inflation und Kaufkraft</h2>
+          <span class="module-id">M3</span>
+          <h2 id="m3-heading">Entgelt, Inflation und Kaufkraft</h2>
           <p>Wie verändern unterschiedliche Entgeltsteigerungen die Kaufkraft?</p>
         </div>
-        <button type="button" class="reset" data-reset="m3a" aria-label="M3a zurücksetzen">Zurücksetzen</button>
+        <button type="button" class="reset" data-reset="m3" aria-label="M3 zurücksetzen">Zurücksetzen</button>
       </header>
       <div class="model-grid">
         <div class="controls">
           <h3>Einstellungen</h3>
           <p class="model-note"><span class="tag">Modellannahme</span>3.000 € Bruttoentgelt pro Monat</p>
-          <div id="m3a-controls"></div>
+          <div id="m3-controls"></div>
           <button type="button" class="inflation-reference" id="inflation-reference">2,8 % Inflation Oktober 2026</button>
           <aside class="official">
             <span class="tag">Amtliche Daten</span>
@@ -275,23 +275,23 @@
           <p>Der historische Inflationswert dient als Referenz. Für die Rechnung beziehen sich Entgeltsteigerung und Inflation auf denselben Zeitraum. Daraus lässt sich die Preisentwicklung bis 2028 nicht ableiten.</p>
         </details>
       </div>
-      <p id="m3a-live" class="sr-only" role="status"></p>
+      <p id="m3-live" class="sr-only" role="status"></p>
     </section>
 
-    <section class="module" id="m3b" aria-labelledby="m3b-heading">
+    <section class="module" id="m4" aria-labelledby="m4-heading">
       <header class="module-header">
         <div>
-          <span class="module-id">M3b</span>
-          <h2 id="m3b-heading">Einmalzahlung, Entgelterhöhung und Zeitpunkt</h2>
+          <span class="module-id">M4</span>
+          <h2 id="m4-heading">Einmalzahlung, Entgelterhöhung und Zeitpunkt</h2>
           <p>Welche Rolle spielen die Höhe, der Zeitpunkt und die Form einer Zahlung?</p>
         </div>
-        <button type="button" class="reset" data-reset="m3b" aria-label="M3b zurücksetzen">Zurücksetzen</button>
+        <button type="button" class="reset" data-reset="m4" aria-label="M4 zurücksetzen">Zurücksetzen</button>
       </header>
       <div class="model-grid">
         <div class="controls">
           <h3>Einstellungen</h3>
           <p class="model-note"><span class="tag">Modellannahme</span>3.000 € Bruttoentgelt pro Monat</p>
-          <div id="m3b-controls"></div>
+          <div id="m4-controls"></div>
           <div class="field select-field">
             <label for="horizon">Betrachtungszeitraum</label>
             <select id="horizon" autocomplete="off">
@@ -341,17 +341,17 @@
           <p>Der eingestellte Zeitraum bestimmt, welche Zahlungen in die Rechnung eingehen. Die Laufzeit eines realen Tarifvertrags kann davon abweichen. Die Zahlungsvarianten bilden einzelne Bestandteile eines Tarifangebots ab.</p>
         </details>
       </div>
-      <p id="m3b-live" class="sr-only" role="status"></p>
+      <p id="m4-live" class="sr-only" role="status"></p>
     </section>
 
-    <section class="module" id="m4" aria-labelledby="m4-heading">
+    <section class="module" id="m5" aria-labelledby="m5-heading">
       <header class="module-header">
         <div>
-          <span class="module-id">M4</span>
-          <h2 id="m4-heading">Entgeltsteigerung und Unternehmensgewinn</h2>
+          <span class="module-id">M5</span>
+          <h2 id="m5-heading">Entgeltsteigerung und Unternehmensgewinn</h2>
           <p>Wie wirken sich Entgeltsteigerungen auf Unternehmen mit unterschiedlicher Ausgangslage aus?</p>
         </div>
-        <button type="button" class="reset" data-reset="m4" aria-label="M4 zurücksetzen">Zurücksetzen</button>
+        <button type="button" class="reset" data-reset="m5" aria-label="M5 zurücksetzen">Zurücksetzen</button>
       </header>
       <div class="model-grid">
         <div class="controls">
@@ -365,7 +365,7 @@
               <option value="C">Unternehmen C</option>
             </select>
           </div>
-          <div id="m4-controls"></div>
+          <div id="m5-controls"></div>
         </div>
         <div class="results">
           <dl class="financials">
@@ -406,7 +406,7 @@
           <p>Nachfrage, Produktivität, Investitionen und Beschäftigung können sich in der Realität ändern. Welche Entgelterhöhung ein reales Unternehmen verkraftet, lässt sich aus dieser Rechnung allein nicht ableiten.</p>
         </details>
       </div>
-      <p id="m4-live" class="sr-only" role="status"></p>
+      <p id="m5-live" class="sr-only" role="status"></p>
     </section>
   </main>
 
@@ -543,7 +543,7 @@
         setText(id, euros.format(value));
         setBar(id + '-bar', value / 3300 * 100);
       }
-      if (speak) announce('m3a', status + ' ' + changeText + '. Neuer Reallohn ' + euros.format(real) + '.');
+      if (speak) announce('m3', status + ' ' + changeText + '. Neuer Reallohn ' + euros.format(real) + '.');
     }
 
     function renderMonths(months) {
@@ -590,7 +590,7 @@
         increase: index + 1 >= start ? increase : 0,
         payment: index + 1 === paymentMonth ? paymentAmount : 0
       })));
-      if (speak) announce('m3b', 'Zusätzliches Gesamtentgelt ' + money(total) + '. Dauerhaftes Monatsentgelt am Ende ' + money(endingWage) + '.');
+      if (speak) announce('m4', 'Zusätzliches Gesamtentgelt ' + money(total) + '. Dauerhaftes Monatsentgelt am Ende ' + money(endingWage) + '.');
     }
 
     function renderCompany(speak = true) {
@@ -613,20 +613,20 @@
       setBar('new-profit-bar', newWidth, newProfit < 0 ? 50 - newWidth : 50);
       get('new-profit-bar').classList.toggle('loss-bar', newProfit < 0);
       get('new-profit-bar').classList.toggle('gain-bar', newProfit > 0);
-      if (speak) announce('m4', 'Neues Ergebnis für Unternehmen ' + get('company').value + '. ' + status + ', ' + money(newProfit) + '.');
+      if (speak) announce('m5', 'Neues Ergebnis für Unternehmen ' + get('company').value + '. ' + status + ', ' + money(newProfit) + '.');
     }
 
     const rate = { min: 0, max: 8, step: 0.1, initial: 0, unit: '%' };
     const month = { min: 1, max: 36, step: 1, initial: 1 };
     const models = {
-      m3a: {
+      m3: {
         render: renderPurchasing,
         fields: [
           { ...rate, id: 'purchasing-raise', label: 'Entgelterhöhung' },
           { ...rate, id: 'inflation', label: 'Inflationsrate', initial: october2026Inflation }
         ]
       },
-      m3b: {
+      m4: {
         render: renderPayments,
         select: ['horizon', '24'],
         fields: [
@@ -636,7 +636,7 @@
           { ...month, id: 'payment-month', label: 'Zeitpunkt der Einmalzahlung (Monat)' }
         ]
       },
-      m4: {
+      m5: {
         render: renderCompany,
         select: ['company', 'B'],
         fields: [{ ...rate, max: 10, id: 'company-raise', label: 'Entgelterhöhung' }]
